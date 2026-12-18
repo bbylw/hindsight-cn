@@ -21,6 +21,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 先声明层顺序：组件样式可能被提前注入，避免 base 层反过来覆盖 components 层 -->
+    <style is:inline>@layer properties, theme, base, components, utilities;</style>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
