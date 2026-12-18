@@ -202,6 +202,11 @@ const { class: className = '' } = Astro.props;
     margin-top: 0;
   }
 
+  /* 列较多的表格在窄屏下保持最小宽度，改为横向滚动而不是挤压换行 */
+  .prose-cn :global(.table-wrap.is-wide > table) {
+    min-width: 40rem;
+  }
+
   .prose-cn :global(.code-block) {
     margin-top: 1.6rem;
   }

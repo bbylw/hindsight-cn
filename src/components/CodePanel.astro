@@ -9,14 +9,20 @@ interface Props {
   lang?: CodeLanguage;
   title?: string;
   class?: string;
+  /** 单行短命令允许换行，避免窄卡片里出现横向滚动条 */
+  wrap?: boolean;
 }
 
-const { code, lang = 'text', title, class: className = '' } = Astro.props;
+const { code, lang = 'text', title, class: className = '', wrap = false } = Astro.props;
 ---
 
 <div
   data-code
-  class:list={['code-panel relative overflow-hidden rounded-lg border border-line', className]}
+  class:list={[
+    'code-panel relative overflow-hidden rounded-lg border border-line',
+    wrap && 'code-wrap',
+    className,
+  ]}
 >
   {
     title && (
@@ -81,6 +87,18 @@ const { code, lang = 'text', title, class: className = '' } = Astro.props;
     display: block;
     width: max-content;
     min-width: 100%;
+  }
+
+  .code-wrap .code-scroll {
+    overflow-x: visible;
+  }
+
+  .code-wrap .code-scroll :global(pre.astro-code),
+  .code-wrap .code-scroll :global(pre.astro-code code) {
+    width: auto;
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   /* 代码横向溢出时保留可见的细滚动条，避免「看不出来能滚」 */

@@ -247,7 +247,7 @@ const knowledgePageFacts = [
     可以把更少的这类判断交给你的 LLM。开启后，recall、整合、reflect 与知识页都会使用它。
   </p>
 
-  <div class="table-wrap">
+  <div class="table-wrap is-wide">
     <table>
       <thead>
         <tr>
@@ -262,13 +262,18 @@ const knowledgePageFacts = [
           decisionModels.map((model) => (
             <tr>
               <td>
-                <a href={model.href} target="_blank" rel="noreferrer noopener" class="font-mono text-[13px]">
+                <a
+                  href={model.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  class="font-mono text-[13px] whitespace-nowrap"
+                >
                   {model.name}
                 </a>
               </td>
               <td>{model.role}</td>
-              <td class="font-mono text-[13px]">{model.size}</td>
-              <td>{model.license}</td>
+              <td class="font-mono text-[13px] whitespace-nowrap">{model.size}</td>
+              <td class="whitespace-nowrap">{model.license}</td>
             </tr>
           ))
         }
