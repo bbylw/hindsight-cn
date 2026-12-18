@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon/components';
 import DocLayout from '../layouts/DocLayout.astro';
 import CodePanel from '../components/CodePanel.astro';
 import Callout from '../components/Callout.astro';
-import { memoryTypes, operations } from '../data/site';
+import { decisionModels, memoryTypes, operations } from '../data/site';
 import { snippets } from '../data/snippets';
 
 const toc = [
@@ -13,10 +13,11 @@ const toc = [
   { label: 'Reflect', href: '#reflect' },
   { label: '观察', href: '#观察' },
   { label: '心智模型与知识页', href: '#心智模型与知识页' },
+  { label: '决策模型', href: '#决策模型' },
   { label: '记忆库', href: '#记忆库' },
 ];
 
-const doc = (path: string) => `https://hindsight.vectorize.io/${path}`;
+const doc = (path: string) => `https://hindsight.ai/oss/${path}`;
 
 const mentalModelFacts = [
   { label: '谁来写答案', value: 'Hindsight 在 bank 学习过程中于后台持续重写' },
@@ -35,7 +36,7 @@ const knowledgePageFacts = [
   title="核心概念"
   eyebrow="Concepts"
   toc={toc}
-  lead="Hindsight 用仿生数据结构组织智能体记忆：世界事实、经历、观察与心智模型。所有记忆都通过 retain、recall、reflect 三个操作进出 bank。"
+  lead="Hindsight 用仿生数据结构组织智能体记忆：世界事实、经历、观察与心智模型。所有记忆都通过 retain、recall、reflect 三个操作进出 bank，决策模型则用更少的 LLM 调用完成其中的各项判断。"
 >
   <Fragment slot="header">
     <ul role="list" class="mt-9 flex flex-wrap gap-2 xl:hidden">
@@ -229,13 +230,63 @@ const knowledgePageFacts = [
         }
       </dl>
       <p class="mt-4 text-[14px]">
-        <a href={doc('developer/knowledge-pages')} target="_blank" rel="noreferrer noopener">知识页文档</a>
+        <a href={doc('developer/pages')} target="_blank" rel="noreferrer noopener">知识页文档</a>
       </p>
     </article>
   </div>
 
   <p class="mt-6">
     读取心智模型只是一次数据库读取，无需检索，也无需调用 LLM。于是智能体可以带着一页已成定论的知识启动，而不必每次会话都重新发现。
+  </p>
+
+  <h2 id="决策模型">决策模型（Decision Models）</h2>
+
+  <p>
+    记忆系统在存储与召回之间要做的大多是细小的判断：这条事实是不是新的、哪些记忆与问题相关、它会不会改变某个知识页。
+    <strong>决策模型</strong>直接给出这些判断的带类型答案，而不是让 LLM 生成需要解析的文本，因此 Hindsight
+    可以把更少的这类判断交给你的 LLM。开启后，recall、整合、reflect 与知识页都会使用它。
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>模型</th>
+          <th>用途</th>
+          <th>规模</th>
+          <th>许可</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          decisionModels.map((model) => (
+            <tr>
+              <td>
+                <a href={model.href} target="_blank" rel="noreferrer noopener" class="font-mono text-[13px]">
+                  {model.name}
+                </a>
+              </td>
+              <td>{model.role}</td>
+              <td class="font-mono text-[13px]">{model.size}</td>
+              <td>{model.license}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    三个模型都能读取八种语言。你可以自行运行，也可以使用 Hindsight Inference 提供的托管服务：
+  </p>
+
+  <div class="code-block">
+    <CodePanel code={snippets.decisionModels} lang="bash" title="启用决策模型" />
+  </div>
+
+  <p>
+    <a href={doc('developer/decision-models')} target="_blank" rel="noreferrer noopener">决策模型文档</a> ·
+    <a href="https://hindsight.ai/oss/blog/2026/11/03/hindsight-models" target="_blank" rel="noreferrer noopener">发布文章</a>
   </p>
 
   <h2 id="记忆库">记忆库（Banks）</h2>

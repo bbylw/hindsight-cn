@@ -5,7 +5,7 @@ docker run -it --pull always --name hindsight --restart unless-stopped \\
   -p 8888:8888 -p 9999:9999 \\
   -e HINDSIGHT_API_LLM_API_KEY=$OPENAI_API_KEY \\
   -v hindsight-data:/home/hindsight/.pg0 \\
-  ghcr.io/vectorize-io/hindsight:latest`,
+  images.hindsight.ai/hindsight:latest`,
 
   dockerCompose: `export OPENAI_API_KEY=sk-xxx
 export HINDSIGHT_DB_PASSWORD=choose-a-password
@@ -17,7 +17,7 @@ export HINDSIGHT_API_LLM_API_KEY=sk-xxx
 
 hindsight-api`,
 
-  helm: `helm install hindsight oci://ghcr.io/vectorize-io/charts/hindsight \\
+  helm: `helm install hindsight oci://images.hindsight.ai/charts/hindsight \\
   --set api.llm.provider=openai \\
   --set api.llm.apiKey=sk-xxx \\
   --set postgresql.enabled=true`,
@@ -32,7 +32,7 @@ npm install @vectorize-io/hindsight-client
 go get github.com/vectorize-io/hindsight/hindsight-clients/go
 
 # CLI
-curl -fsSL https://hindsight.vectorize.io/get-cli | bash`,
+curl -fsSL https://hindsight.ai/get-cli | bash`,
 
   pythonClient: `from hindsight_client import Hindsight
 
@@ -61,7 +61,7 @@ from hindsight import HindsightServer, HindsightClient
 
 with HindsightServer(
     llm_provider="openai",
-    llm_model="gpt-5-mini",
+    llm_model="gpt-6-luna",
     llm_api_key=os.environ["OPENAI_API_KEY"]
 ) as server:
     client = HindsightClient(base_url=server.url)
@@ -82,8 +82,8 @@ client = wrap_openai(
 # 调用前 Hindsight 会召回相关记忆，
 # 调用后会保留本次对话。
 response = client.chat.completions.create(
-    model="gpt-5-mini",
-    messages=[{"role": "user", "content": "What do you know about me?"}]
+    model="gpt-6-luna",
+    messages=[{"role": "user", "content": "What do you know about me?"}],
 )`,
 
   codingAgents: `# 所有检测到的智能体，原生接入
@@ -92,7 +92,7 @@ npx @vectorize-io/hindsight-coding-agents install all
 # 或仅安装某一个
 npx @vectorize-io/hindsight-coding-agents install claude-code`,
 
-  docsSkill: `npx skills add https://github.com/vectorize-io/hindsight --skill hindsight-docs`,
+  docsSkill: `npx skills add https://github.com/hindsightai/hindsight --skill hindsight-docs`,
 
   retain: `client.retain(
     bank_id="my-bank",
@@ -106,6 +106,9 @@ client.recall(bank_id="my-bank", query="What happened in June?")   # 时间检�
 
   reflect: `client.reflect(bank_id="my-bank", query="What should I know about Alice?")`,
 
+  decisionModels: `hindsight-admin cloud login
+export HINDSIGHT_API_DECISION_MODEL_PROVIDER=hindsight`,
+
   memoryDefense: `# 每行一个标识，命中即脱敏或拦截
 HINDSIGHT_MEMORY_DEFENSE=github_token,aws_access_key,email,phone`,
 
@@ -113,7 +116,7 @@ HINDSIGHT_MEMORY_DEFENSE=github_token,aws_access_key,email,phone`,
 
   webPromo: `export HINDSIGHT_API_LLM_API_KEY=sk-xxx
 # Cloud 版无需服务端：把客户端指向托管端点
-export HINDSIGHT_API_URL=https://api.hindsight.vectorize.io`,
+export HINDSIGHT_API_URL=https://api.hindsight.ai`,
 } as const;
 
 export type SnippetKey = keyof typeof snippets;
