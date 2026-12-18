@@ -318,7 +318,7 @@ const reflectCases = [
       }
     </div>
 
-    <div class="mt-4 grid gap-4 lg:grid-cols-2">
+    <div class="mt-4 grid gap-4 lg:grid-cols-3">
       <div class="surface rounded-lg border border-line p-6 sm:p-7">
         <h3 class="flex items-center gap-2.5 text-[16.5px] font-semibold">
           <Icon name="tabler:language" class="size-4.5 text-accent" aria-hidden="true" />
@@ -338,6 +338,23 @@ const reflectCases = [
           <code class="font-mono text-[13px] text-fg-subtle">[REDACTED:github_token]</code>，要么在存入前直接拦截。
         </p>
       </div>
+      <a
+        href="/concepts#决策模型"
+        class="surface group rounded-lg border border-line p-6 transition-colors duration-200 hover:border-line-strong sm:p-7"
+      >
+        <h3 class="flex items-center gap-2.5 text-[16.5px] font-semibold">
+          <Icon name="tabler:brain" class="size-4.5 text-accent" aria-hidden="true" />
+          决策模型
+          <Icon
+            name="tabler:arrow-right"
+            class="size-4 text-fg-subtle transition-transform duration-200 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </h3>
+        <p class="mt-3 text-[14.5px] leading-[1.9] text-fg-muted">
+          用带类型答案的小模型处理 recall、整合、reflect 与知识页中的判断，把更少的这类调用交给你自己的 LLM。
+        </p>
+      </a>
     </div>
   </section>
 

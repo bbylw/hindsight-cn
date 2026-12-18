@@ -28,7 +28,7 @@
   /* 文字 */
   --color-fg: #1d1712;
   --color-fg-muted: #5d5347;
-  --color-fg-subtle: #7f7462;
+  --color-fg-subtle: #6b5f4e;
 
   /* 强调色：朱砂印泥红（全站唯一） */
   --color-accent: #b33627;
@@ -125,7 +125,7 @@
 
     --color-fg: #f0e8da;
     --color-fg-muted: #a89b86;
-    --color-fg-subtle: #716556;
+    --color-fg-subtle: #9a8d79;
 
     --color-accent: #e0684a;
     --color-accent-strong: #c8552f;
@@ -161,6 +161,11 @@
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6.5rem;
     overflow-x: clip;
+    color-scheme: light;
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
   }
 
   body {

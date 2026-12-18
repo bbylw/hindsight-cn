@@ -43,28 +43,44 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(ogImage, Astro.site)} />
 
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: `${site.name} 中文文档`,
-      url: Astro.site?.toString(),
-      description: site.description,
-      inLanguage: 'zh-CN',
-    })} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            name: `${site.name} 中文文档`,
+            url: Astro.site?.toString(),
+            description: site.description,
+            inLanguage: 'zh-CN',
+          },
+          {
+            '@type': 'Organization',
+            name: 'Hindsight AI',
+            url: 'https://hindsight.ai',
+            sameAs: [site.github, 'https://hindsight.ai/oss'],
+          },
+        ],
+      })}
+    />
 
-    <meta name="theme-color" content="#141110" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#faf8f3" />
 
     <script is:inline>
       (function () {
         var d = document.documentElement;
+        var theme = 'light';
         try {
           // 显性选择优先；首次访问默认浅色（品牌主视觉）。
           var saved = localStorage.getItem('theme');
-          d.dataset.theme = saved === 'light' || saved === 'dark' ? saved : 'light';
+          theme = saved === 'light' || saved === 'dark' ? saved : 'light';
         } catch (e) {
-          d.dataset.theme = 'light';
+          theme = 'light';
         }
+        d.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#141110' : '#faf8f3');
         if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           d.classList.add('js-reveal');
         }

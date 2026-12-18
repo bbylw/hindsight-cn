@@ -7,6 +7,7 @@ import { Icon } from 'astro-icon/components';
   data-theme-toggle
   class="grid size-9 place-items-center rounded-md border border-line text-fg-muted transition-colors duration-200 hover:border-line-strong hover:text-fg active:translate-y-px"
   aria-label="切换浅色 / 深色主题"
+  title="切换浅色 / 深色主题"
 >
   <Icon name="tabler:moon" class="size-4.5 dark-only" aria-hidden="true" />
   <Icon name="tabler:sun" class="size-4.5 light-only" aria-hidden="true" />
@@ -32,17 +33,29 @@ import { Icon } from 'astro-icon/components';
 </style>
 
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
-  buttons.forEach((button) => {
+  const root = document.documentElement;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+  const apply = (theme: 'light' | 'dark') => {
+    root.dataset.theme = theme;
+    if (meta) meta.content = theme === 'dark' ? '#141110' : '#faf8f3';
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
     button.addEventListener('click', () => {
-      const root = document.documentElement;
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
+      apply(next);
       try {
         localStorage.setItem('theme', next);
       } catch {
         /* 隐私模式下忽略 */
       }
     });
+  });
+
+  // 多标签页同步主题
+  window.addEventListener('storage', (event) => {
+    if (event.key !== 'theme') return;
+    if (event.newValue === 'light' || event.newValue === 'dark') apply(event.newValue);
   });
 </script>
