@@ -126,22 +126,33 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
     const openIcon = toggle.querySelector('[data-menu-open]');
     const closeIcon = toggle.querySelector('[data-menu-close]');
 
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+      panel.hidden = !open;
+      openIcon?.classList.toggle('hidden', open);
+      closeIcon?.classList.toggle('hidden', !open);
+    };
+
     toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!open));
-      toggle.setAttribute('aria-label', open ? '打开导航菜单' : '关闭导航菜单');
-      panel.hidden = open;
-      openIcon?.classList.toggle('hidden', !open);
-      closeIcon?.classList.toggle('hidden', open);
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // 点击链接或按 Esc 后收起菜单
+    panel.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
     });
 
     const wide = window.matchMedia('(min-width: 1024px)');
     wide.addEventListener('change', (event) => {
       if (!event.matches) return;
-      panel.hidden = true;
-      toggle.setAttribute('aria-expanded', 'false');
-      openIcon?.classList.remove('hidden');
-      closeIcon?.classList.add('hidden');
+      setOpen(false);
     });
   }
 </script>

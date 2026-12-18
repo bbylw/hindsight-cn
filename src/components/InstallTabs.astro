@@ -69,6 +69,7 @@ const tabs = [
         id={`panel-${tab.id}`}
         aria-labelledby={`tab-${tab.id}`}
         hidden={i !== 0}
+        tabindex={i === 0 ? 0 : -1}
         class="pt-6"
       >
         <p class="mb-4 text-[14.5px] text-fg-subtle">{tab.note}</p>
@@ -93,7 +94,10 @@ const tabs = [
         tab.setAttribute('aria-selected', String(active));
         tab.tabIndex = active ? 0 : -1;
         tab.toggleAttribute('data-selected', active);
-        if (panels[i]) panels[i]!.hidden = !active;
+        if (panels[i]) {
+          panels[i]!.hidden = !active;
+          panels[i]!.tabIndex = active ? 0 : -1;
+        }
       });
       tabs[index]?.focus();
     };

@@ -15,9 +15,34 @@ interface Props {
 
 const { title, lead, eyebrow, description = lead, toc } = Astro.props;
 const hasToc = Boolean(toc && toc.length);
+
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const home = new URL('/', Astro.site).toString();
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TechArticle',
+      headline: title,
+      description,
+      inLanguage: 'zh-CN',
+      url: canonical,
+      mainEntityOfPage: canonical,
+      isPartOf: { '@type': 'WebSite', name: 'Hindsight 中文文档', url: home },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '首页', item: home },
+        { '@type': 'ListItem', position: 2, name: title, item: canonical },
+      ],
+    },
+  ],
+};
 ---
 
 <BaseLayout title={title} description={description}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
   <PageHeader title={title} lead={lead} eyebrow={eyebrow}>
     <slot name="header" />
   </PageHeader>
